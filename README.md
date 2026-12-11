@@ -317,4 +317,5 @@ The application will have a clean white background, magenta-purple buttons and n
 Users will not need to register or log in to access the application. The system will provide editable AI-generated responses and follow responsible AI practices to ensure users understand the importance of reviewing AI-generated information.
 
 The final application must contain exactly three AI productivity tools, with no additional tools or unnecessary login requirements.
- GitHub: 
+
+ GitHub: https://github.com/adilwazy/AI-Workplace-Productivity
