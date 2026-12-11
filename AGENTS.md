@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All AI calls go through the single streaming route `src/routes/api/assist.ts`; it returns plain text, with a trailing `STREAM_ERROR_MARK` + message on mid-stream failure. Why: one place for validation, model choice and error wording.
+- Prompts live only in `src/lib/prompts.server.ts` and follow Role → Context → Task → Rules → Output format → Responsible use, with user text wrapped in tags. Why: the browser sends form fields, never prompt text, so prompts can't be tampered with.
+- Request shapes are defined once in `src/lib/assist-schema.ts` (zod) and shared by client and server. Why: keeps limits and types in sync.
+- The four form tools render through `ToolWorkspace` (`src/components/tool-workspace.tsx`); tool names, paths and prompt-design notes come from `src/lib/tools.ts`. Why: sidebar, dashboard and pages stay consistent.
+- Every screen that shows AI output must show the Responsible AI notice. Why: project requirement.
