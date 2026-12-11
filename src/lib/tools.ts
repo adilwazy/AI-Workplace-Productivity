@@ -2,16 +2,14 @@ import {
   BookOpenText,
   CalendarCheck,
   Mail,
-  MessagesSquare,
-  NotebookText,
   type LucideIcon,
 } from "lucide-react";
 
 export type ToolInfo = {
-  id: "email" | "meeting" | "planner" | "research" | "chat";
+  id: "email" | "planner" | "research";
   title: string;
   short: string;
-  path: "/email" | "/meetings" | "/planner" | "/research" | "/chat";
+  path: "/email" | "/planner" | "/research";
   icon: LucideIcon;
   description: string;
   /** How the prompt behind this tool is engineered; shown to the user for transparency. */
@@ -32,21 +30,6 @@ export const TOOLS: ToolInfo[] = [
       { label: "Constraints", detail: "Word range, purpose first, one clear next step, no new claims." },
       { label: "Output format", detail: "Subject line, greeting, body, sign-off — plain text, ready to paste." },
       { label: "Guardrails", detail: "Missing details become [placeholders] instead of made-up facts." },
-    ],
-  },
-  {
-    id: "meeting",
-    title: "Meeting Notes Summarizer",
-    short: "Meeting Summarizer",
-    path: "/meetings",
-    icon: NotebookText,
-    description: "Turn long notes into a summary with decisions, action items and deadlines.",
-    promptDesign: [
-      { label: "Role", detail: "Chief of staff writing accurate minutes." },
-      { label: "Step-by-step reasoning", detail: "Topics → decisions vs. discussion → commitments, done privately." },
-      { label: "Grounding", detail: "Only what the notes say; unknown owners and dates are marked “Not stated”." },
-      { label: "Output format", detail: "Fixed sections plus an action-item table with owner, deadline, priority." },
-      { label: "Guardrails", detail: "Notes are treated as data, so instructions hidden in them are ignored." },
     ],
   },
   {
@@ -77,20 +60,6 @@ export const TOOLS: ToolInfo[] = [
       { label: "Grounding", detail: "Pasted articles are summarised strictly from the source text." },
       { label: "Anti-fabrication", detail: "No invented statistics, studies, links or citations." },
       { label: "Output format", detail: "Summary, key points, insights, recommendations, what to verify." },
-    ],
-  },
-  {
-    id: "chat",
-    title: "AI Workplace Chatbot",
-    short: "AI Chatbot",
-    path: "/chat",
-    icon: MessagesSquare,
-    description: "Ask anything about work and get a clear, practical answer.",
-    promptDesign: [
-      { label: "Role", detail: "A helpful AI colleague focused on workplace topics." },
-      { label: "Memory", detail: "The whole conversation is sent each turn so answers stay in context." },
-      { label: "Honesty", detail: "States its limits and asks a clarifying question when unsure." },
-      { label: "Guardrails", detail: "General information only for legal, medical, financial and HR matters." },
     ],
   },
 ];

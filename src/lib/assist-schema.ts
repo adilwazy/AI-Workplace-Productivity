@@ -13,11 +13,6 @@ export const assistSchema = z.discriminatedUnion("tool", [
     keyPoints: short(4000),
   }),
   z.object({
-    tool: z.literal("meeting"),
-    notes: short(30000).min(20),
-    focus: short(500),
-  }),
-  z.object({
     tool: z.literal("planner"),
     tasks: short(8000).min(3),
     horizon: z.enum(["daily", "weekly"]),
@@ -32,18 +27,6 @@ export const assistSchema = z.discriminatedUnion("tool", [
     source: short(30000),
     depth: z.enum(["brief", "standard", "deep"]),
     audience: short(200),
-  }),
-  z.object({
-    tool: z.literal("chat"),
-    messages: z
-      .array(
-        z.object({
-          role: z.enum(["user", "assistant"]),
-          content: z.string().max(12000),
-        }),
-      )
-      .min(1)
-      .max(60),
   }),
 ]);
 

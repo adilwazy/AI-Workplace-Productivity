@@ -25,7 +25,7 @@ export function Segmented<T extends string>({
           className={cn(
             "min-w-0 flex-1 cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
             value === o.value
-              ? "bg-card text-foreground shadow-xs"
+              ? "bg-primary text-primary-foreground shadow-xs"
               : "text-muted-foreground hover:text-foreground",
           )}
         >

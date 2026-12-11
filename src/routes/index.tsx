@@ -7,7 +7,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "Dashboard",
-      "One workspace for the routine parts of your job: emails, meeting minutes, schedules, research briefings and an AI assistant.",
+      "One workspace for the routine parts of your job: emails, schedules and research briefings.",
     ),
   component: Index,
 });
@@ -30,20 +30,20 @@ function Index() {
     <div className="mx-auto w-full max-w-7xl space-y-8 p-4 sm:p-6 lg:p-8">
       <section className="relative overflow-hidden rounded-2xl bg-linear-to-br from-primary to-primary-glow p-6 text-primary-foreground shadow-card sm:p-10">
         <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-primary-foreground/15 px-3 py-1 text-xs font-semibold">
-          <Sparkles className="size-3.5" /> Five AI tools, one workspace
+          <Sparkles className="size-3.5" /> Three AI tools, one workspace
         </p>
         <h1 className="max-w-2xl text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
           Get the routine work done in minutes, not hours.
         </h1>
         <p className="mt-3 max-w-xl text-sm text-primary-foreground/85 sm:text-base">
-          Draft emails, turn meeting notes into action items, plan your week, brief yourself on any
-          topic, or just ask the assistant.
+          Draft professional emails, plan your day or week, and brief yourself on any topic or
+          article.
         </p>
         <Link
-          to="/chat"
+          to="/email"
           className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary-foreground px-4 py-2.5 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
         >
-          Ask the assistant <ArrowRight className="size-4" />
+          Write an email <ArrowRight className="size-4" />
         </Link>
       </section>
 
@@ -51,7 +51,7 @@ function Index() {
         <h2 id="tools-heading" className="text-lg font-bold tracking-tight">
           What would you like to do?
         </h2>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {TOOLS.map((tool) => (
             <Link
               key={tool.id}

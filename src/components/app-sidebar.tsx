@@ -30,7 +30,7 @@ export function AppSidebar() {
           </span>
           {!collapsed && (
             <span className="min-w-0 leading-tight">
-              <span className="block truncate text-sm font-bold text-sidebar-accent-foreground">
+              <span className="block truncate text-sm font-bold text-foreground">
                 AI Workplace
               </span>
               <span className="block truncate text-xs text-sidebar-foreground/70">
@@ -79,8 +79,8 @@ export function AppSidebar() {
 
       {!collapsed && (
         <SidebarFooter>
-          <div className="rounded-lg border border-sidebar-border bg-sidebar-accent/50 p-3 text-xs leading-relaxed text-sidebar-foreground/80">
-            <p className="mb-1 flex items-center gap-1.5 font-semibold text-sidebar-accent-foreground">
+          <div className="rounded-lg border border-sidebar-border bg-primary-soft p-3 text-xs leading-relaxed text-sidebar-foreground/80">
+            <p className="mb-1 flex items-center gap-1.5 font-semibold text-foreground">
               <ShieldCheck className="size-3.5" /> Responsible AI
             </p>
             AI can make mistakes. Review every result before you use it, and don't enter
